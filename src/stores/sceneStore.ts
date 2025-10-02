@@ -2,6 +2,7 @@ import { defineStore } from "pinia";
 import { ref, nextTick } from "vue";
 import gameData from "../lib/pytania.json";
 import pointsPosition from "../lib/pozycjaRamki.json";
+import polozenieOdpowiedzi from "../lib/odpowiedziPozycje.json";
 import { metodyPomocnicze } from "../lib/metody-pomocnicze";
 import { useMainCompStore } from "../stores/mainCompStore";
 import { useTimerStore } from "./timerStore";
@@ -25,6 +26,37 @@ export const useSceneStore = defineStore("storeScene1", () => {
   const ifOdpowiedz3 = ref(true);
   const ifOdpowiedz4 = ref(true);
 
+  //położenie odpowiedzi
+
+  const nrKolekcjiPolozenPytan = ref(0);
+
+  const odpowiedz1Polozenie = ref([
+    polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[0]
+      ?.top ?? "",
+    polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[0]
+      ?.left ?? "",
+  ]);
+
+  const odpowiedz2Polozenie = ref([
+    polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[1]
+      ?.top ?? "",
+    polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[1]
+      ?.left ?? "",
+  ]);
+
+  const odpowiedz3Polozenie = ref([
+    polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[2]
+      ?.top ?? "",
+    polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[2]
+      ?.left ?? "",
+  ]);
+
+  const odpowiedz4Polozenie = ref([
+    polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[3]
+      ?.top ?? "",
+    polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[3]
+      ?.left ?? "",
+  ]);
   //położenie ramki punktacji
   const ramkaPunktacjaWysokosc = ref(pointsPosition.pozycjaRamki[0]);
 
@@ -45,6 +77,34 @@ export const useSceneStore = defineStore("storeScene1", () => {
 
   //metoda dodajaca losowo pytania
   async function addQuestionLevel1() {
+    nrKolekcjiPolozenPytan.value = metodyPomocnicze.losujPozycje();
+    await nextTick();
+    odpowiedz1Polozenie.value = [
+      polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[0]
+        ?.top ?? "",
+      polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[0]
+        ?.left ?? "",
+    ];
+    odpowiedz2Polozenie.value = [
+      polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[1]
+        ?.top ?? "",
+      polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[1]
+        ?.left ?? "",
+    ];
+    odpowiedz3Polozenie.value = [
+      polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[2]
+        ?.top ?? "",
+      polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[2]
+        ?.left ?? "",
+    ];
+    odpowiedz4Polozenie.value = [
+      polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[3]
+        ?.top ?? "",
+      polozenieOdpowiedzi.pozycjeOdpowiedzi[nrKolekcjiPolozenPytan.value]?.[3]
+        ?.left ?? "",
+    ];
+
+    await nextTick();
     ifOdpowiedz1.value = true;
     ifOdpowiedz2.value = true;
     ifOdpowiedz3.value = true;
@@ -164,6 +224,11 @@ export const useSceneStore = defineStore("storeScene1", () => {
     odpowiedz2,
     odpowiedz3,
     odpowiedz4,
+    nrKolekcjiPolozenPytan,
+    odpowiedz1Polozenie,
+    odpowiedz2Polozenie,
+    odpowiedz3Polozenie,
+    odpowiedz4Polozenie,
     nrOdpowiedziDobrej,
     wybranaOdpowiedz,
     licznikPunktacja,

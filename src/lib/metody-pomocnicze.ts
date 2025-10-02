@@ -8,6 +8,13 @@ export class metodyPomocnicze {
     return numerPytania;
   }
 
+  //metoda losująca położenie(współrzędne) odpowiedzi
+  static losujPozycje() {
+    let numerZestawu;
+    numerZestawu = Math.floor(Math.random() * 4);
+    return numerZestawu;
+  }
+
   //metoda sprawdzająca poprawność odpowiedzi
   static sprawdzOdpowiedz(
     wybranaOdpowiedz: number,

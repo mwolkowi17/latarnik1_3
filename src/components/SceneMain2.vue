@@ -130,16 +130,24 @@ function PlayTimer() {
         <ZlaOdpowiedz class="component-zla-odpowiedz" v-if="storeSceneMain.ifZlaOdpowiedz" />
 
         <div class="container-pytanie">{{ storeSceneMain.pytanie }}</div>
-        <button class="button-odpowiedz buttonA my-button" v-if="storeSceneMain.ifOdpowiedz1" @click="odpowiedz1Click">
+        <button class="button-odpowiedz my-button"
+            :style="{ top: storeSceneMain.odpowiedz1Polozenie[0], left: storeSceneMain.odpowiedz1Polozenie[1] }"
+            v-if="storeSceneMain.ifOdpowiedz1" @click="odpowiedz1Click">
             {{ storeSceneMain?.odpowiedz1 }}
         </button>
-        <button class="button-odpowiedz buttonB my-button" v-if="storeSceneMain.ifOdpowiedz2" @click="odpowiedz2Click">
+        <button class="button-odpowiedz my-button"
+            :style="{ top: storeSceneMain.odpowiedz2Polozenie[0], left: storeSceneMain.odpowiedz2Polozenie[1] }"
+            v-if="storeSceneMain.ifOdpowiedz2" @click="odpowiedz2Click">
             {{ storeSceneMain.odpowiedz2 }}
         </button>
-        <button class="button-odpowiedz buttonC my-button" v-if="storeSceneMain.ifOdpowiedz3" @click="odpowiedz3Click">
+        <button class="button-odpowiedz my-button"
+            :style="{ top: storeSceneMain.odpowiedz3Polozenie[0], left: storeSceneMain.odpowiedz3Polozenie[1] }"
+            v-if="storeSceneMain.ifOdpowiedz3" @click="odpowiedz3Click">
             {{ storeSceneMain.odpowiedz3 }}
         </button>
-        <button class="button-odpowiedz buttonD my-button" v-if="storeSceneMain.ifOdpowiedz4" @click="odpowiedz4Click">
+        <button class="button-odpowiedz my-button"
+            :style="{ top: storeSceneMain.odpowiedz4Polozenie[0], left: storeSceneMain.odpowiedz4Polozenie[1] }"
+            v-if="storeSceneMain.ifOdpowiedz4" @click="odpowiedz4Click">
             {{ storeSceneMain.odpowiedz4 }}
         </button>
 
@@ -363,26 +371,6 @@ function PlayTimer() {
     border: 5px solid #1D5488;
 }
 
-.buttonA {
-    top: 786px;
-    left: 32px;
-}
-
-.buttonB {
-    top: 786px;
-    left: 675px;
-}
-
-.buttonC {
-    top: 930px;
-    left: 32px;
-}
-
-.buttonD {
-    top: 930px;
-    left: 675px;
-}
-
 .container-punktacja {
     position: absolute;
     width: 590px;
@@ -391,7 +379,6 @@ function PlayTimer() {
     top: 0px;
     border: 5px solid #1D5488;
     background-color: #0079A5;
-
 }
 
 .licznik-czasu {

@@ -6,12 +6,12 @@ import { useSceneStore } from '../stores/sceneStore';
 import { useTimerStore } from '../stores/timerStore';
 import { useMainCompStore } from '../stores/mainCompStore';
 import { useKolaStore } from '../stores/storeKola';
-import { onMounted,onUnmounted } from 'vue';
+import { onMounted, onUnmounted } from 'vue';
 
 const storeSceneMain = useSceneStore();
 const storeTime = useTimerStore();
-const storeMainComp =useMainCompStore()
-const storeKola=useKolaStore()
+const storeMainComp = useMainCompStore()
+const storeKola = useKolaStore()
 
 
 onMounted(() => {
@@ -20,7 +20,7 @@ onMounted(() => {
     storeTime.startTimer()
 })
 
-onUnmounted(()=>{
+onUnmounted(() => {
     clearInterval(storeTime.timerInterval)
     storeTime.isPaused = false
     storeSceneMain.ResetScene()
@@ -28,61 +28,61 @@ onUnmounted(()=>{
 })
 
 //obsługa eventów podpiętych do buttonów
-function JeszczRaz(){
-    storeMainComp.ifMain1=false
-    storeMainComp.ifInstruction=true
+function JeszczRaz() {
+    storeMainComp.ifMain1 = false
+    storeMainComp.ifInstruction = true
 }
 
 function odpowiedz1Click() {
     console.log('odp1')
     storeSceneMain.Odpowiedz1(1)
-    storeTime.isPaused=true
+    storeTime.isPaused = true
 }
 
 function odpowiedz2Click() {
     console.log('odp2')
     storeSceneMain.Odpowiedz1(2)
-    storeTime.isPaused=true
+    storeTime.isPaused = true
 }
 
 function odpowiedz3Click() {
     console.log('odp3')
     storeSceneMain.Odpowiedz1(3)
-    storeTime.isPaused=true
+    storeTime.isPaused = true
 }
 
 function odpowiedz4Click() {
     console.log('odp4')
     storeSceneMain.Odpowiedz1(4)
-    storeTime.isPaused=true
+    storeTime.isPaused = true
 }
 
-function KoloWymien(){
-    if(!storeKola.ifSkorzystałZKola){
-    storeKola.WymienPytanie()
+function KoloWymien() {
+    if (!storeKola.ifSkorzystałZKola) {
+        storeKola.WymienPytanie()
     }
 }
 
-function KoloSeventy(){
-    if(!storeKola.ifSkorzystałZKola){
-    storeKola.UsunJedna()
+function KoloSeventy() {
+    if (!storeKola.ifSkorzystałZKola) {
+        storeKola.UsunJedna()
     }
 }
 
-function KoloFifty(){
-    if(!storeKola.ifSkorzystałZKola){
-    storeKola.UsunDwie()
+function KoloFifty() {
+    if (!storeKola.ifSkorzystałZKola) {
+        storeKola.UsunDwie()
     }
 }
 
 
 
-function PauseTimer(){
-    storeTime.isPaused=true
+function PauseTimer() {
+    storeTime.isPaused = true
 }
 
-function PlayTimer(){
-    storeTime.isPaused=false
+function PlayTimer() {
+    storeTime.isPaused = false
 }
 
 
@@ -119,16 +119,24 @@ function PlayTimer(){
         <ZlaOdpowiedz class="component-zla-odpowiedz" v-if="storeSceneMain.ifZlaOdpowiedz" />
 
         <div class="container-pytanie">{{ storeSceneMain.pytanie }}</div>
-        <button class="button-odpowiedz buttonA my-button" v-if="storeSceneMain.ifOdpowiedz1" @click="odpowiedz1Click">
+        <button class="button-odpowiedz my-button"
+            :style="{ top: storeSceneMain.odpowiedz1Polozenie[0], left: storeSceneMain.odpowiedz1Polozenie[1] }"
+            v-if="storeSceneMain.ifOdpowiedz1" @click="odpowiedz1Click">
             {{ storeSceneMain?.odpowiedz1 }}
         </button>
-        <button class="button-odpowiedz buttonB my-button" v-if="storeSceneMain.ifOdpowiedz2" @click="odpowiedz2Click">
+        <button class="button-odpowiedz my-button"
+            :style="{ top: storeSceneMain.odpowiedz2Polozenie[0], left: storeSceneMain.odpowiedz2Polozenie[1] }"
+            v-if="storeSceneMain.ifOdpowiedz2" @click="odpowiedz2Click">
             {{ storeSceneMain.odpowiedz2 }}
         </button>
-        <button class="button-odpowiedz buttonC my-button" v-if="storeSceneMain.ifOdpowiedz3" @click="odpowiedz3Click">
+        <button class="button-odpowiedz my-button"
+            :style="{ top: storeSceneMain.odpowiedz3Polozenie[0], left: storeSceneMain.odpowiedz3Polozenie[1] }"
+            v-if="storeSceneMain.ifOdpowiedz3" @click="odpowiedz3Click">
             {{ storeSceneMain.odpowiedz3 }}
         </button>
-        <button class="button-odpowiedz buttonD my-button" v-if="storeSceneMain.ifOdpowiedz4" @click="odpowiedz4Click">
+        <button class="button-odpowiedz my-button"
+            :style="{ top: storeSceneMain.odpowiedz4Polozenie[0], left: storeSceneMain.odpowiedz4Polozenie[1] }"
+            v-if="storeSceneMain.ifOdpowiedz4" @click="odpowiedz4Click">
             {{ storeSceneMain.odpowiedz4 }}
         </button>
 
@@ -136,8 +144,8 @@ function PlayTimer(){
             <div class="ramka-punktacja" :style="{ top: storeSceneMain.ramkaPunktacjaWysokosc + 'px' }"></div>
             <div class="licznik-czasu">
                 <p class="licznik-display">
-                   {{ storeTime.formattedTime }}
-                </p>               
+                    {{ storeTime.formattedTime }}
+                </p>
             </div>
             <button class="my-button button-pauza" @click="PauseTimer">Pauza</button>
             <button class="my-button button-kontynuj" @click="PlayTimer">Kontynuj</button>
@@ -352,26 +360,6 @@ function PlayTimer(){
     border: 5px solid #1D5488;
 }
 
-.buttonA {
-    top: 786px;
-    left: 32px;
-}
-
-.buttonB {
-    top: 786px;
-    left: 675px;
-}
-
-.buttonC {
-    top: 930px;
-    left: 32px;
-}
-
-.buttonD {
-    top: 930px;
-    left: 675px;
-}
-
 .container-punktacja {
     position: absolute;
     width: 590px;
@@ -401,10 +389,10 @@ function PlayTimer(){
     left: 27px
 }
 
-.licznik-display{
+.licznik-display {
     position: absolute;
     left: 45px;
-    top:-30px
+    top: -30px
 }
 
 .button-pauza {
